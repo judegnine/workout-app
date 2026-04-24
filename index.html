@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Workout</title>
+
+    <!-- ── PWA / iOS Home Screen ─────────────────────────────────────── -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Workout" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#070707" />
+
+    <!-- Inline PWA manifest (no separate file needed) -->
+    <link rel="manifest" href="data:application/json;charset=utf-8,{
+      %22name%22:%22Workout%22,
+      %22short_name%22:%22Workout%22,
+      %22start_url%22:%22/%22,
+      %22display%22:%22standalone%22,
+      %22background_color%22:%22%23070707%22,
+      %22theme_color%22:%22%23070707%22,
+      %22orientation%22:%22portrait%22,
+      %22icons%22:[
+        {%22src%22:%22icon-192.png%22,%22sizes%22:%22192x192%22,%22type%22:%22image/png%22},
+        {%22src%22:%22icon-512.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}
+      ]
+    }" />
+
+    <!-- iOS splash / icon fallback (inline SVG converted to data URI) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23070707'/><text x='90' y='125' font-size='90' text-anchor='middle' fill='%23FF4D1C' font-family='system-ui,sans-serif' font-weight='900'>⚡</text></svg>" />
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+      html, body, #root { height: 100%; background: #070707; overscroll-behavior: none; }
+      body { -webkit-font-smoothing: antialiased; }
+      /* iOS safe area padding */
+      #root { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+      input[type=number]::-webkit-inner-spin-button,
+      input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Service Worker: caches app shell for offline use -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
